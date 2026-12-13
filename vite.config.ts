@@ -5,6 +5,9 @@ import { defineConfig } from 'vite';
 // when previewing locally.
 export default defineConfig({
   root: 'src/view',
+  // .env lives at the repo root, not in src/view — without this Vite looks
+  // in `root` and silently builds with empty VITE_* values.
+  envDir: '../..',
   base: './',
   publicDir: '../../public',
   build: {
