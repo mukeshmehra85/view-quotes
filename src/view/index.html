@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quotes — The Curious Mind</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="site-header">
+    <img class="logo" src="logo.png" alt="The Curious Mind logo" width="96" height="96">
+    <div>
+      <h1>Quotes</h1>
+      <p class="subtitle">All quotes stored in the Supabase <code>quotes</code> table, newest first.</p>
+    </div>
+  </header>
+
+  <form class="controls" id="controls">
+    <div class="field">
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="">All statuses</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="search">Search</label>
+      <input id="search" name="search" type="search" placeholder="Title, body, caption, hashtag…" autocomplete="off">
+    </div>
+    <button type="button" id="refresh">Refresh</button>
+  </form>
+
+  <p class="count" id="count" role="status" aria-live="polite"></p>
+  <p class="state" id="state">Loading quotes…</p>
+  <ul class="quotes" id="list"></ul>
+  <button type="button" class="more" id="load-more" hidden>Load more</button>
+</main>
+
+<script type="module" src="./main.ts"></script>
+</body>
+</html>

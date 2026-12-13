@@ -1,0 +1,36 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; line-height: 1.5; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.site-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.site-header .logo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+header h1 { margin: 0 0 0.25rem; font-size: 1.6rem; }
+.subtitle { margin: 0; opacity: 0.75; }
+.controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: end; margin-bottom: 1rem; }
+.controls .field { display: flex; flex-direction: column; gap: 0.25rem; flex: 1 1 180px; }
+.controls label { font-size: 0.85rem; font-weight: 600; }
+.controls input, .controls select, .controls button {
+  font: inherit; padding: 0.45rem 0.6rem; border-radius: 0.4rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  background: transparent; color: inherit;
+}
+.controls button { cursor: pointer; flex: 0 0 auto; }
+.controls button:disabled { opacity: 0.5; cursor: default; }
+.count { margin: 0 0 1rem; opacity: 0.8; }
+.state { padding: 2rem 1rem; text-align: center; opacity: 0.85; }
+.state.error { color: #b3261e; opacity: 1; }
+ul.quotes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.quote { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 0.6rem; padding: 1rem 1.25rem; }
+.quote h2 { margin: 0 0 0.5rem; font-size: 1.15rem; overflow-wrap: anywhere; }
+.quote .body { margin: 0 0 0.75rem; overflow-wrap: anywhere; }
+.quote .caption { margin: 0 0 0.75rem; opacity: 0.85; overflow-wrap: anywhere; }
+.meta { display: grid; gap: 0.35rem; font-size: 0.9rem; }
+.meta dt { font-weight: 600; }
+.meta dd { margin: 0; overflow-wrap: anywhere; }
+.badge { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; border: 1px solid currentColor; font-size: 0.8rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+.tags li { padding: 0.05rem 0.5rem; border-radius: 999px; background: color-mix(in srgb, currentColor 12%, transparent); font-size: 0.85rem; }
+.id { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; }
+.more { display: block; margin: 1.5rem auto 0; font: inherit; padding: 0.5rem 1.25rem; border-radius: 0.4rem; cursor: pointer;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent); background: transparent; color: inherit; }
+.more:disabled { opacity: 0.5; cursor: default; }
