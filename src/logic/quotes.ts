@@ -90,7 +90,7 @@ export async function listQuotes(
     .order('created_at', { ascending: false });
 
   if (options.status) {
-    query = query.eq('status', options.status);
+    query = query.filter('payload->>status', 'eq', options.status);
   }
   if (options.limit !== undefined || options.offset !== undefined) {
     const from = options.offset ?? 0;

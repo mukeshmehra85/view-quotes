@@ -15,6 +15,11 @@
       <h1>Quotes</h1>
       <p class="subtitle">All quotes stored in the Supabase <code>quotes</code> table, newest first.</p>
     </div>
+    <div class="auth-actions">
+      <button type="button" id="add-quote" hidden>Add quote</button>
+      <button type="button" id="sign-in">Sign in</button>
+      <button type="button" id="sign-out" hidden>Sign out</button>
+    </div>
   </header>
 
   <form class="controls" id="controls">
@@ -35,7 +40,40 @@
   <p class="state" id="state">Loading quotes…</p>
   <ul class="quotes" id="list"></ul>
   <button type="button" class="more" id="load-more" hidden>Load more</button>
+  <p class="message" id="message" role="status" aria-live="polite"></p>
 </main>
+
+<dialog id="sign-in-dialog">
+  <form id="sign-in-form" class="dialog-form">
+    <h2>Administrator sign in</h2>
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <p class="form-error" id="sign-in-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" id="sign-in-cancel">Cancel</button>
+      <button type="submit" id="sign-in-submit">Sign in</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="add-quote-dialog">
+  <form id="add-quote-form" class="dialog-form add-form">
+    <h2>Add quotes</h2>
+    <div id="quote-entries"></div>
+    <button type="button" class="secondary" id="add-another">Add another quote</button>
+    <p class="form-error" id="add-quote-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button type="button" id="add-quote-cancel">Cancel</button>
+      <button type="submit" id="add-quote-submit">Save quote</button>
+    </div>
+  </form>
+</dialog>
 
 <script type="module" src="./main.ts"></script>
 </body>

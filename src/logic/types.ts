@@ -6,19 +6,37 @@ import { z } from 'zod';
  * normalized to a one-element array by the schema below.
  */
 export const quotePayloadSchema = z.object({
-  title: z.string().trim().min(1, 'title is required'),
-  body: z.string().trim().min(1, 'body is required'),
-  caption: z.string().trim().min(1, 'caption is required'),
+  title: z.string().trim().min(1, 'title is required').max(120),
+  body: z.string().trim().min(1, 'body is required').max(1000),
+  caption: z.string().trim().min(1, 'caption is required').max(500),
   hashtags: z
     .union([z.array(z.string()), z.string()])
     .default([])
     .transform((value) =>
       (Array.isArray(value) ? value : value ? [value] : [])
         .map((tag) => tag.trim())
-        .filter((tag) => tag.length > 0),
+        .map((tag) => tag.toLowerCase())
+        .filter((tag, index, tags) => tag.length > 0 && tags.indexOf(tag) === index),
     ),
-  status: z.string().trim().min(1).default('pending'),
-  url: z.string().default(''),
+  status: z.enum(['pending', 'published']).default('pending'),
+  url: z
+    .string()
+    .trim()
+    .default('')
+    .refine(
+      (value) =>
+        value === '' ||
+        (/^https?:\/\//i.test(value) &&
+          (() => {
+            try {
+              const parsed = new URL(value);
+              return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+            } catch {
+              return false;
+            }
+          })()),
+      'url must be an absolute HTTP or HTTPS URL',
+    ),
 });
 
 export type QuotePayload = z.infer<typeof quotePayloadSchema>;

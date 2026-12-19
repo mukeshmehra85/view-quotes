@@ -1,4 +1,4 @@
-export { createSupabaseClient } from './client.js';
+export { createSupabaseClient, createBrowserSupabaseClient } from './client.js';
 export {
   createQuote,
   insertMultipleRecords,

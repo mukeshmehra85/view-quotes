@@ -49,7 +49,13 @@ async function showcaseCreateQuote() {
 async function showcaseInsertMultipleRecords() {
     const supabase = getSupabaseClient();
     console.log('\n--- insertMultipleRecords (bulk insert) ---');
-    const inserted = await insertMultipleRecords(supabase, quotes);
+    const inserted = await insertMultipleRecords(
+        supabase,
+        quotes.map((quote) => ({
+            ...quote,
+            status: quote.status === 'published' ? 'published' as const : 'pending' as const,
+        })),
+    );
     console.log(`Inserted ${inserted.length} quotes:`);
     for (const quote of inserted) {
         console.log(' -', quote);

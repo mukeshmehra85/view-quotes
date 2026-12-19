@@ -68,3 +68,15 @@ create policy "Public can view quotes"
 ```
 
 Writes remain restricted to authenticated users / the secret key.
+
+## Quote management
+
+The browser supports Supabase Auth sign-in for authenticated quote management:
+
+- signed-out users can read published quotes only;
+- authenticated users can add single or multiple quotes;
+- authenticated users can change quote status between `pending` and `published`.
+
+Apply `supabase/migrations/20261219184551_quote_management_rls.sql` to the
+Supabase project. The migration enables RLS, grants public read access only to
+published quotes, and allows authenticated users to insert and update quotes.

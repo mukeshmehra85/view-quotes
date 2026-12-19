@@ -18,3 +18,17 @@ export function createSupabaseClient(url: string, key: string): SupabaseClient {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 }
+
+export function createBrowserSupabaseClient(
+  url: string,
+  key: string,
+): SupabaseClient {
+  if (!url || !key) {
+    throw new Error(
+      'Missing Supabase configuration: both a URL and a key are required.',
+    );
+  }
+  return createClient(url, key, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+  });
+}

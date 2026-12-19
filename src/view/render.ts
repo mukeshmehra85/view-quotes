@@ -20,7 +20,13 @@ function field(label: string, valueEl: Node): HTMLDivElement {
   return wrapper;
 }
 
-export function quoteCard(quote: Quote): HTMLLIElement {
+export function quoteCard(
+  quote: Quote,
+  options?: {
+    canManage?: boolean;
+    onStatusChange?: (quote: Quote, status: 'pending' | 'published') => Promise<void>;
+  },
+): HTMLLIElement {
   const item = document.createElement('li');
   item.className = 'quote';
 
@@ -48,9 +54,28 @@ export function quoteCard(quote: Quote): HTMLLIElement {
   meta.append(field('ID', idEl));
 
   const statusEl = document.createElement('span');
-  statusEl.className = 'badge';
-  statusEl.textContent = textOrDash(quote.status);
-  meta.append(field('Status', statusEl));
+  if (options?.canManage && options.onStatusChange) {
+    const control = document.createElement('div');
+    control.className = 'status-control';
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', 'Status for ' + textOrDash(quote.title));
+    select.append(new Option('Pending', 'pending'), new Option('Published', 'published'));
+    select.value = quote.status === 'published' ? 'published' : 'pending';
+    select.addEventListener('change', () => {
+      const nextStatus = select.value === 'published' ? 'published' : 'pending';
+      select.disabled = true;
+      void options.onStatusChange?.(quote, nextStatus).finally(() => {
+        select.disabled = false;
+        select.value = quote.status === 'published' ? 'published' : 'pending';
+      });
+    });
+    control.append(select);
+    meta.append(field('Status', control));
+  } else {
+    statusEl.className = 'badge';
+    statusEl.textContent = textOrDash(quote.status);
+    meta.append(field('Status', statusEl));
+  }
 
   if (Array.isArray(quote.hashtags) && quote.hashtags.length > 0) {
     const tags = document.createElement('ul');
