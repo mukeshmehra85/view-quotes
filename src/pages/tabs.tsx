@@ -21,7 +21,10 @@ export default function TabsPage({
     posted: 0,
   })
   const setRecordCount = (tab: Tab, count: number) => {
-    setRecordCounts((current) => ({ ...current, [tab]: count }))
+    setRecordCounts((current) => {
+      if (current[tab] === count) return current
+      return { ...current, [tab]: count }
+    })
   }
 
   return (

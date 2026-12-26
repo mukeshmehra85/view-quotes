@@ -62,3 +62,14 @@ export async function moveToApproved(id: string): Promise<void> {
     .eq('id', id)
   if (deleteError) throw deleteError
 }
+
+export async function deletePendingQuote(id: string): Promise<void> {
+  const { error } = await supabase
+    .from('fresh_quotes')
+    .delete()
+    .eq('id', id)
+
+  if (error) {
+    throw new Error(`Supabase error deleting fresh_quotes row ${id}: ${error.message}`)
+  }
+}
