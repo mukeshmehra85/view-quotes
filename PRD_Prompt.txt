@@ -1,0 +1,9 @@
+Create PRD for project which will fetch my quotes from three tables in supabase 
+1. quotes table and show in Approved quotes tab
+2. fresh_quotes and show in Pending quotes tab
+3. posted_quotes and show in Posted quotes tab
+It is assumed that all the quotes in a table can be shown as it is in the respective tab no need to add any where clause while fetching the quotes.
+4. A small button is required in Pending quotes tab per quote which on press will move the quote to Approved table in supabase without modifying the quote.
+The home page will contain the logo of curious mind which can be found in images folder 
+User will be prompted to enter the password upon validation the user can view the three tabs
+password is defaiult CurioudMind@14

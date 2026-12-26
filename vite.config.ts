@@ -1,17 +1,18 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-// GitHub Pages serves this project from a subpath (/<repo>/), so assets must
-// use relative URLs. `base: './'` keeps the build working both there and
-// when previewing locally.
 export default defineConfig({
-  root: 'src/view',
-  // .env lives at the repo root, not in src/view — without this Vite looks
-  // in `root` and silently builds with empty VITE_* values.
-  envDir: '../..',
+  plugins: [react()],
+  server: {
+    port: 5173,
+    host: true,
+  },
+  root: 'src',
+  envDir: '..',
   base: './',
-  publicDir: '../../public',
+  publicDir: '../images',
   build: {
     outDir: '../../dist',
     emptyOutDir: true,
   },
-});
+})
