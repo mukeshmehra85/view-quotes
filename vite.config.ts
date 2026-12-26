@@ -12,7 +12,7 @@ export default defineConfig({
   base: './',
   publicDir: '../images',
   build: {
-    outDir: '../../dist',
+    outDir: '../dist',
     emptyOutDir: true,
   },
 })

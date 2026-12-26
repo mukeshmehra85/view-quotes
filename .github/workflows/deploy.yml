@@ -36,6 +36,7 @@ jobs:
             exit 1
           fi
           npm run build
+          test -f dist/index.html
       # enablement: true creates the Pages site (source = GitHub Actions) if
       # it does not exist yet, instead of failing with "Pages site not found".
       - uses: actions/configure-pages@v5
