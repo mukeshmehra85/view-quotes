@@ -10,7 +10,6 @@ export default defineConfig({
   root: 'src',
   envDir: '..',
   base: './',
-  publicDir: '../images',
   build: {
     outDir: '../dist',
     emptyOutDir: true,

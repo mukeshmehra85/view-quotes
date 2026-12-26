@@ -2,6 +2,7 @@ import { useState } from 'react'
 import ApprovedQuotes from '../components/ApprovedQuotes'
 import PendingQuotes from '../components/PendingQuotes'
 import PostedQuotes from '../components/PostedQuotes'
+import logoUrl from '../../images/logo.PNG'
 
 type Tab = 'approved' | 'pending' | 'posted'
 
@@ -27,7 +28,7 @@ export default function TabsPage({
     <section className="tabs-card">
       <div className="tab-header">
         <div className="brand-heading">
-          <img className="header-logo" src="/logo.PNG" alt="The Curious Mind" />
+          <img className="header-logo" src={logoUrl} alt="The Curious Mind" />
           <h1>Quote Manager</h1>
         </div>
         <button type="button" className="home-button" onClick={onLogout}>Sign out</button>
